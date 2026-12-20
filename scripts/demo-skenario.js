@@ -30,11 +30,9 @@ async function cetakGas(label, txPromise) {
 async function main() {
   const [owner, staf, pimpinan, kpu, bkn, auditor] = await ethers.getSigners();
 
-  console.log("=================================================================");
-  console.log("SIMULASI PROTOTIPE SMART CONTRACT BAWASLU KABUPATEN KERINCI");
-  console.log("Tugas Besar Mata Kuliah Blockchain (DSI60221) - Kelompok 7");
-  console.log("Seluruh data di bawah bersifat fiktif untuk keperluan akademik.");
-  console.log("=================================================================\n");
+  console.log("Simulasi Smart Contract Bawaslu Kabupaten Kerinci");
+  console.log("Tugas Besar Blockchain (DSI60221) - Kelompok 7");
+  console.log("Catatan: seluruh data di bawah bersifat fiktif.\n");
 
   console.log("Daftar Akun Uji:");
   console.log("  Akun 1 (Owner / Bawaslu RI) :", owner.address);

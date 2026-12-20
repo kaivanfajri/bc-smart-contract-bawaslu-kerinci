@@ -98,9 +98,7 @@ describe("PenangananLaporanBawaslu", function () {
     await deployDanSiapkanPeran();
   });
 
-  // =========================================================================
-  // 1. Deployment, RBAC, dan Pengalihan Kepemilikan Dua Tahap
-  // =========================================================================
+  // Pengujian deployment, RBAC, dan alih kepemilikan dua tahap
   describe("1. Deployment, RBAC, dan Pengalihan Kepemilikan Dua Tahap", function () {
     it("menetapkan pemilik awal, status tidak dijeda, dan jumlah laporan nol", async function () {
       const Factory = await ethers.getContractFactory("PenangananLaporanBawaslu");
@@ -232,9 +230,7 @@ describe("PenangananLaporanBawaslu", function () {
     });
   });
 
-  // =========================================================================
-  // 2. Positive Testing (Alur Bisnis Utama)
-  // =========================================================================
+  // Pengujian positif alur utama penanganan laporan
   describe("2. Positive Testing (Alur Bisnis Utama)", function () {
     it("menjalankan Alur A lengkap dari Diterima hingga Ditindaklanjuti oleh KPU", async function () {
       const nomorLP = "001/LP/PL/Kab/05.05/X/2026";
@@ -494,9 +490,7 @@ describe("PenangananLaporanBawaslu", function () {
     });
   });
 
-  // =========================================================================
-  // 3. Negative Testing (Kontrol Akses, Alur Status, dan Validasi Input)
-  // =========================================================================
+  // Pengujian negatif hak akses, urutan status, dan validasi input
   describe("3. Negative Testing (Kontrol Akses, Alur Status, Validasi Input)", function () {
     it("menegakkan separation of duties antar peran", async function () {
       // Owner tanpa peran staf ditolak mencatat laporan
@@ -860,9 +854,7 @@ describe("PenangananLaporanBawaslu", function () {
     });
   });
 
-  // =========================================================================
-  // 4. Penghentian Darurat (Pause) dan Sifat Append-Only
-  // =========================================================================
+  // Pengujian jeda darurat dan sifat append-only
   describe("4. Penghentian Darurat (Pause) dan Sifat Append-Only", function () {
     it("menolak jeda/lanjutkan oleh non-owner serta mencegah panggilan ganda", async function () {
       await expect(kontrak.connect(staf).jeda()).to.be.revertedWith(
