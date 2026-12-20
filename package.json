@@ -1,0 +1,15 @@
+{
+  "name": "bc-smart-contract-bawaslu-kerinci",
+  "version": "1.0.0",
+  "description": "Repositori ini dibuat khusus untuk pengerjaan Tugas Besar Mata Kuliah Blockchain (DSI60221), Kelompok 7, Departemen Sistem Informasi, Fakultas Teknologi Informasi, Universitas Andalas. Menggunakan data simulasi/fiktif dan bukan sistem resmi atau produksi Bawaslu Kabupaten Kerinci.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "demo": "hardhat run scripts/demo-skenario.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.17"
+  }
+}
